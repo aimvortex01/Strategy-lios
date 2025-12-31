@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pro | Strategy Lios</title>
+    <style>
+        :root {
+            --bg-dark: #0B1426;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --gradient: linear-gradient(90deg, #FFFF00 0%, #32CD32 50%, #00CED1 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Login Screen --- */
+        #login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(50, 205, 50, 0.3);
+            text-align: center;
+            width: 320px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* --- Dashboard Header --- */
+        #main-content, #admin-panel {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .header-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-area h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .header-area span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub-text {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        /* --- Visual Cards (Like the Image) --- */
+        .card-item {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* Background Images for Cards */
+        .bg-lios { background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80') center/cover; }
+        .bg-hacks { background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80') center/cover; }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .card-item h3 { margin: 5px 0; font-size: 22px; }
+        .card-item p { margin: 0; font-size: 12px; color: #cbd5e1; }
+
+        /* --- Input & Buttons --- */
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- Footer Style Sections --- */
+        .footer-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-box span {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .footer-box strong {
+            font-size: 14px;
+            color: #f1f5f9;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #475569;
+            margin: 20px 0;
+        }
+
+        /* Admin UI Specific */
+        .admin-link-row {
+            display: flex;
+            justify-content: space-between;
+            background: #1e293b;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-container">
+        <div class="login-card">
+            <h1 style="font-size: 24px;">STRATEGY <span style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LIOS</span></h1>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button class="btn-main" onclick="checkLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="header-area">
+            <h1>DASHBOARD <span>PRO</span></h1>
+            <p class="sub-text">Select your objective to begin, Strategy Lios provides professional grade assets for the competitive edge.</p>
+        </div>
+
+        <div class="card-item bg-lios" onclick="openLinks('lios')">
+            <div class="overlay">
+                <div class="icon-box">🛡️</div>
+                <h3>Strategy Lios</h3>
+                <p>Elite battle tactics & positioning guides.</p>
+            </div>
+        </div>
+
+        <div class="card-item bg-hacks" onclick="openLinks('hacks')">
+            <div class="overlay">
+                <div class="icon-box">⚡</div>
+                <h3>Free Fire Hacks</h3>
+                <p>Advanced injection tools & performance mods.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <div class="footer-box">
+                <span>Official Email</span>
+                <strong>shortgamingyt92@gmail.com</strong>
+            </div>
+            <div class="footer-box">
+                <span>Telegram Channel</span>
+                <strong>@AimVortex01</strong>
+            </div>
+            <center>
+                <button onclick="location.reload()" style="background:none; border:none; color:#64748b; font-size:12px; cursor:pointer;">Logout</button>
+                <p class="copyright">© 2025 Strategy Lios | Made with AimVortex01</p>
+            </center>
+        </div>
+    </div>
+
+    <div id="admin-panel">
+        <div class="header-area">
+            <h1>ADMIN <span>CONTROL</span></h1>
+        </div>
+        
+        <div class="login-card" style="width: 100%; box-sizing: border-box;">
+            <select id="linkCategory" style="width: 100%; padding: 10px; margin-bottom: 10px; background: #1e293b; color: white; border: 1px solid #334155; border-radius: 10px;">
+                <option value="lios">Strategy Lios</option>
+                <option value="hacks">Free Fire Hacks</option>
+            </select>
+            <input type="text" id="linkTitle" placeholder="Link Name">
+            <input type="text" id="linkUrl" placeholder="URL (https://...)">
+            <button class="btn-main" onclick="addLink()">Save Link</button>
+        </div>
+
+        <h3 style="margin-top: 20px;">Active Links</h3>
+        <div id="admin-list"></div>
+        <center><button onclick="location.reload()" class="btn-main" style="background:#334155; color:white; width: 50%;">Exit</button></center>
+    </div>
+
+    <script>
+        // Credentials
+        const U_NAME = "Lioslogin";
+        const U_PASS = "Lioslogin";
+        const A_NAME = "admin";
+        const A_PASS = "admin786";
+
+        let links = JSON.parse(localStorage.getItem('savedLinks')) || { lios: [], hacks: [] };
+
+        function checkLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            if (u === A_NAME && p === A_PASS) {
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderAdmin();
+            } else if (u === U_NAME && p === U_PASS) {
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                alert("Incorrect Login");
+            }
+        }
+
+        function addLink() {
+            const cat = document.getElementById('linkCategory').value;
+            const title = document.getElementById('linkTitle').value;
+            const url = document.getElementById('linkUrl').value;
+            if(title && url) {
+                links[cat].push({title, url});
+                localStorage.setItem('savedLinks', JSON.stringify(links));
+                alert("Uploaded!");
+                renderAdmin();
+            }
+        }
+
+        function renderAdmin() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = "";
+            ['lios', 'hacks'].forEach(c => {
+                links[c].forEach((item, i) => {
+                    list.innerHTML += `<div class="admin-link-row">
+                        <span>${item.title}</span>
+                        <button onclick="deleteLink('${c}', ${i})" style="color:red; background:none; border:none;">Delete</button>
+                    </div>`;
+                });
+            });
+        }
+
+        function deleteLink(cat, i) {
+            links[cat].splice(i, 1);
+            localStorage.setItem('savedLinks', JSON.stringify(links));
+            renderAdmin();
+        }
+
+        function openLinks(cat) {
+            if(links[cat].length > 0) {
+                window.open(links[cat][links[cat].length - 1].url, '_blank');
+            } else {
+                alert("No link uploaded yet!");
+            }
+        }
+    </script>
+</body>
+</html>
